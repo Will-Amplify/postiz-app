@@ -25,13 +25,13 @@ export class FacebookProvider extends SocialAbstract implements SocialProvider {
   identifier = 'facebook';
   name = 'Facebook Page';
   isBetweenSteps = true;
+  // MCS scope-trim (mcs/scope-trim): minimal Meta App Review set — only the 3 FB scopes we
+  // submit. Dropped business_management, pages_manage_engagement, read_insights (the last
+  // breaks the Live-mode OAuth dialog: "Invalid Scopes: read_insights").
   scopes = [
     'pages_show_list',
-    'business_management',
     'pages_manage_posts',
-    'pages_manage_engagement',
     'pages_read_engagement',
-    'read_insights',
   ];
   override maxConcurrentJob = 500; // Facebook has reasonable rate limits
   editor = 'normal' as const;

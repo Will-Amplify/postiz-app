@@ -28,10 +28,12 @@ export class InstagramStandaloneProvider
   name = 'Instagram\n(Standalone)';
   isBetweenSteps = false;
   refreshCron = true;
+  // MCS scope-trim (mcs/scope-trim): insurance — the standalone IG provider is already
+  // runtime-disabled (no INSTAGRAM_APP_ID/SECRET in env), but drop the engagement scope
+  // (instagram_business_manage_comments) so it can never request an out-of-set permission.
   scopes = [
     'instagram_business_basic',
     'instagram_business_content_publish',
-    'instagram_business_manage_comments',
     'instagram_business_manage_insights',
   ];
     override maxConcurrentJob = 200; // Instagram standalone has stricter limits

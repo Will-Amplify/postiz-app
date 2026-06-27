@@ -29,13 +29,13 @@ export class InstagramProvider
   name = 'Instagram\n(Facebook Business)';
   isBetweenSteps = true;
   toolTip = 'Instagram must be business and connected to a Facebook page';
+  // MCS scope-trim (mcs/scope-trim): minimal Meta App Review set — only the 5 IG-via-FB-Login
+  // scopes we submit. Dropped business_management and instagram_manage_comments (engagement).
   scopes = [
     'instagram_basic',
     'pages_show_list',
     'pages_read_engagement',
-    'business_management',
     'instagram_content_publish',
-    'instagram_manage_comments',
     'instagram_manage_insights',
   ];
   override maxConcurrentJob = 400;
